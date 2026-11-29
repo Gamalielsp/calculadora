@@ -2,6 +2,17 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
 
+## Uso de la calculadora
+
+La calculadora permite ingresar números decimales y realizar sumas, restas,
+multiplicaciones y divisiones. Usa **AC** para borrar y **=** para obtener el
+resultado. Una división entre cero muestra un mensaje en pantalla; al ingresar
+un nuevo número, la calculadora queda lista para continuar.
+
+La interfaz está en `src/app/calculadora/calculadora.component.html` y su
+presentación en `src/app/calculadora/calculadora.component.css`. La lógica y el
+estado de la operación se encuentran en `src/app/calculadora/calculadora.service.ts`.
+
 ## Development server
 
 To start a local development server, run:

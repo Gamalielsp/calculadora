@@ -1,0 +1,37 @@
+<main class="page">
+  <section class="calculator" aria-label="Calculadora">
+    <header class="heading">
+      <div>
+        <p class="eyebrow">HERRAMIENTA</p>
+        <h1>Calculadora</h1>
+      </div>
+      <span class="status-dot" aria-label="Lista"></span>
+    </header>
+
+    <div class="display" aria-live="polite" aria-atomic="true">
+      <span class="display-label">RESULTADO</span>
+      <output>{{ calculadora.pantalla() }}</output>
+    </div>
+
+    <div class="keypad">
+      @for (fila of filas; track $index) {
+        @for (tecla of fila; track tecla) {
+          <button
+            type="button"
+            [class.operator]="['+', '-', '×', '÷'].includes(tecla)"
+            [class.clear]="tecla === 'AC'"
+            [attr.aria-label]="tecla === 'AC' ? 'Borrar todo' : tecla"
+            (click)="presionar(tecla)"
+          >
+            {{ tecla }}
+          </button>
+        }
+      }
+      <button class="equals" type="button" aria-label="Calcular resultado" (click)="calculadora.calcular()">
+        =
+      </button>
+    </div>
+
+    <p class="hint">Realiza una operación y presiona <strong>=</strong></p>
+  </section>
+</main>
