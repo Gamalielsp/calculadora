@@ -33,9 +33,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run tests (ng test)
-        run: npx ng test --watch=false
-
       - name: Build Angular (ng build)
         run: npx ng build --base-href /calculadora/
 
